@@ -1,10 +1,10 @@
 <template>
   <nav class="fixed inset-x-0 top-0 z-50 pointer-events-auto transition-transform duration-300" data-section-header>
-    <div class="mx-auto max-w-6xl px-4 pt-2">
+    <div class="mx-auto max-w-6xl px-4 max-[375px]:px-2 pt-2">
       <div
         class="backdrop-blur-md bg-white/80 dark:bg-slate-900/70 shadow-md rounded-2xl border border-white/30 dark:border-slate-700/50 pointer-events-auto transition-all duration-300">
         <div class="flex items-center justify-between px-2 py-2">
-          <div class="flex items-center gap-3">
+          <div class="flex items-center gap-3 max-[375px]:gap-1">
             <!-- Home -->
             <div class="flex items-center gap-1.5">
               <UTooltip :text="$t('nav.home')">
@@ -76,7 +76,7 @@
             </div>
           </div>
 
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 max-[375px]:gap-1">
             <LanguageSwitcher />
             <ThemeCustomizer />
           </div>
@@ -101,20 +101,19 @@ const labelInactiveClass = 'text-gray-600 dark:text-gray-300 hover:text-primary-
 const sectionIds = ['hero', 'skills', 'experience', 'projects'] as const
 type Target = (typeof sectionIds)[number]
 
-const isHome = computed(() => route.path === localePath('/'))
+const isHome = computed(() => route.path.replace(/\/$/, '') === localePath('/').replace(/\/$/, ''))
 const isBlogActive = computed(() => route.path.includes('/blog'))
 
 // Active section tracking (client-side only)
 const activeSection = ref<Target | null>(null)
 const isMounted = ref(false)
 
+let observer: IntersectionObserver | undefined
+
 onMounted(() => {
   isMounted.value = true
 
-  // Only setup intersection observer on homepage
-  if (!isHome.value) return
-
-  const observer = new IntersectionObserver(
+  observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -131,19 +130,25 @@ onMounted(() => {
     },
   )
 
-  // Observe all sections
+  observeSections()
+})
+
+function observeSections() {
+  observer?.disconnect()
+  activeSection.value = null
+  if (!isHome.value) return
   sectionIds.forEach((id) => {
     const element = document.getElementById(id)
     if (element) {
-      observer.observe(element)
+      observer?.observe(element)
     }
   })
+}
 
-  // Cleanup
-  onUnmounted(() => {
-    observer.disconnect()
-  })
-})
+const nuxtApp = useNuxtApp()
+const stopObserving = nuxtApp.hook('page:finish', observeSections)
+onUnmounted(stopObserving)
+onUnmounted(() => observer?.disconnect())
 
 const isActive = (id: Target) => {
   // During SSR or before mount, no section is active
@@ -171,17 +176,10 @@ function scrollToSection(id: Target) {
 
 async function goTo(id: Target) {
   const homePath = localePath('/')
-  if (route.path !== homePath) {
-    await router.push(homePath)
-    await nextTick()
-    // Wait for next frame to ensure DOM is ready
-    if (typeof requestAnimationFrame !== 'undefined') {
-      requestAnimationFrame(() => scrollToSection(id))
-    } else {
-      scrollToSection(id)
-    }
-  } else {
-    scrollToSection(id)
+  if (!isHome.value) {
+    await router.push({ path: homePath, hash: '#' + id })
+    return
   }
+  scrollToSection(id)
 }
 </script>

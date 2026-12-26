@@ -4,11 +4,11 @@
       :ui="{ content: 'z-[120]' }">
       <template #default>
         <UButton variant="soft" color="primary" square :icon="triggerIcon" :aria-label="$t('theme.customizer')"
-          class="transition-colors duration-200 cursor-pointer" @click="openCustomizer" />
+          class="transition-colors duration-200 cursor-pointer" />
       </template>
 
       <template #content>
-        <div class="p-3 w-80 md:w-96 lg:w-[18rem] space-y-3">
+        <div class="p-3 w-80 max-w-[calc(100vw-1rem)] md:w-96 lg:w-[18rem] space-y-3">
           <div class="text-sm font-medium">{{ $t('theme.customizer') }}</div>
 
           <div>
@@ -45,16 +45,16 @@
               {{ $t('theme.primary.label') }}
             </div>
             <div class="grid grid-cols-3 gap-2">
-              <UButton v-for="p in primaryItems" :key="p.key" :color="isPrimaryActive(p.key) ? 'primary' : 'neutral'"
+              <UButton v-for="p in primaryOptions" :key="p" :color="isPrimaryActive(p) ? 'primary' : 'neutral'"
                 variant="soft" size="sm" :class="[
                   'justify-start',
-                  isPrimaryActive(p.key)
+                  isPrimaryActive(p)
                     ? 'ring-1 ring-primary-400/40 bg-primary-500/10 dark:bg-primary-400/10'
                     : '',
-                ]" :aria-label="`Primary: ${p.label}`" @click="setPrimary(p.key)">
+                ]" :aria-label="`${$t('theme.primary.label')} ${$t(`theme.colors.${p}`)}`" @click="setPrimary(p)">
                 <span class="inline-flex items-center gap-2">
-                  <span class="size-3 rounded-full" :class="colorClassMap[p.key]" />
-                  <span class="text-xs capitalize">{{ p.label }}</span>
+                  <span class="size-3 rounded-full" :class="colorClassMap[p]" />
+                  <span class="text-xs capitalize">{{ $t(`theme.colors.${p}`) }}</span>
                 </span>
               </UButton>
             </div>
@@ -70,31 +70,6 @@ const colorMode = useColorMode()
 const appConfig = useAppConfig()
 const isOpen = ref(false)
 
-const openCustomizer = async () => {
-  isOpen.value = true
-  await nextTick()
-}
-
-const primaryItems: Array<{ key: PrimaryColor; label: string }> = [
-  { key: 'red', label: 'Red' },
-  { key: 'orange', label: 'Orange' },
-  { key: 'amber', label: 'Amber' },
-  { key: 'yellow', label: 'Yellow' },
-  { key: 'lime', label: 'Lime' },
-  { key: 'green', label: 'Green' },
-  { key: 'emerald', label: 'Emerald' },
-  { key: 'teal', label: 'Teal' },
-  { key: 'cyan', label: 'Cyan' },
-  { key: 'sky', label: 'Sky' },
-  { key: 'blue', label: 'Blue' },
-  { key: 'indigo', label: 'Indigo' },
-  { key: 'violet', label: 'Violet' },
-  { key: 'purple', label: 'Purple' },
-  { key: 'fuchsia', label: 'Fuchsia' },
-  { key: 'pink', label: 'Pink' },
-  { key: 'rose', label: 'Rose' },
-]
-
 const triggerIcon = computed(() => 'i-twemoji-artist-palette')
 
 type Mode = 'system' | 'light' | 'dark'
@@ -104,7 +79,6 @@ const setMode = (m: Mode) => {
 }
 
 const primaryOptions = [
-  'black',
   'red',
   'orange',
   'amber',
@@ -128,7 +102,6 @@ type PrimaryColor = (typeof primaryOptions)[number]
 const STORAGE_KEY = 'ui:primary'
 
 const colorClassMap: Record<PrimaryColor, string> = {
-  black: 'bg-black',
   red: 'bg-red-500',
   orange: 'bg-orange-500',
   amber: 'bg-amber-500',

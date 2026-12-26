@@ -12,7 +12,8 @@
           <div class="flex h-full flex-col gap-4">
             <div class="flex gap-3">
               <NuxtImg v-if="p.thumbnail" :src="p.thumbnail" :alt="`${p.name} logo`"
-                class="h-12 w-12 rounded-xl border border-gray-200/70 bg-white object-cover shadow-sm dark:border-gray-700/40 dark:bg-slate-900"
+                class="h-12 w-12 shrink-0 rounded-xl border border-gray-200/70 bg-white object-cover shadow-sm dark:border-gray-700/40"
+                :class="{ 'dark:bg-slate-900': !p.thumbnail.endsWith('/halalfund.png') }"
                 width="96" height="96" sizes="96px" format="webp" loading="lazy" />
               <div v-else
                 class="flex h-12 w-12 items-center justify-center rounded-xl border border-gray-200/70 shadow-sm dark:border-gray-700/40 project-icon-placeholder">

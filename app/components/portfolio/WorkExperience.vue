@@ -10,8 +10,7 @@
         <template #body>
           <UTimeline :items="experiences" :default-value="0" color="primary" size="md" class="max-w-3xl">
             <template #indicator="{ item }">
-              <img v-if="item.logo" :src="item.logo" :alt="`${item.company} logo`" class="h-10 w-10 object-contain"
-                loading="lazy" />
+              <img v-if="item.logo" :src="item.logo" :alt="`${item.company} logo`" class="h-8 w-8 shrink-0 rounded-lg bg-white object-contain" />
             </template>
             <template #title="{ item }">
               <div class="flex flex-col gap-1">
@@ -21,7 +20,7 @@
             </template>
             <template #description="{ item }">
               <ul v-if="item.descriptions?.length"
-                class="mt-2 list-disc space-y-1 text-sm text-gray-700 dark:text-gray-300 pl-5">
+                class="mt-2 list-disc space-y-1 text-sm text-gray-700 dark:text-gray-300 ps-5">
                 <li v-for="(desc, i) in item.descriptions" :key="i" v-html="parseMarkdownBold(desc)"></li>
               </ul>
               <div v-if="item.icons?.length" class="mt-3 flex flex-wrap gap-2">

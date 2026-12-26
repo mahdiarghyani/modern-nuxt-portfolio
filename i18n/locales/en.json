@@ -66,6 +66,21 @@
       "approaches-review": "Review changes for missed states and check suggestions against the source.",
       "approaches-documentation": "Draft release notes and handoff guides from verified changes.",
       "concepts-testing": "Turn bug reports into reproducible steps and regression checks."
+    },
+    "filters": {
+      "toolbar": "Skill filters",
+      "by": "Filter by {type}",
+      "show": "Show skill filters",
+      "hide": "Hide skill filters",
+      "clear": "Clear skill filters",
+      "Language": "Language",
+      "Framework": "Framework",
+      "Library": "Library",
+      "Tool": "Tool",
+      "Service": "Service",
+      "DevOps": "DevOps",
+      "Testing": "Testing",
+      "Data": "Data"
     }
   },
   "softSkills": {
@@ -139,6 +154,25 @@
     },
     "primary": {
       "label": "Primary Color"
+    },
+    "colors": {
+      "red": "Red",
+      "orange": "Orange",
+      "amber": "Amber",
+      "yellow": "Yellow",
+      "lime": "Lime",
+      "green": "Green",
+      "emerald": "Emerald",
+      "teal": "Teal",
+      "cyan": "Cyan",
+      "sky": "Sky",
+      "blue": "Blue",
+      "indigo": "Indigo",
+      "violet": "Violet",
+      "purple": "Purple",
+      "fuchsia": "Fuchsia",
+      "pink": "Pink",
+      "rose": "Rose"
     }
   },
   "languageSection": {
@@ -185,7 +219,8 @@
     "present": "Present",
     "downloadPdf": "Download PDF",
     "backToHome": "Back to Home",
-    "title": "Résumé"
+    "title": "Résumé",
+    "downloadFailed": "Could not download the résumé. Please try again."
   },
   "common": {
     "present": "Present",

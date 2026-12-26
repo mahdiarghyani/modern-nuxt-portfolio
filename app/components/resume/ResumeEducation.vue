@@ -24,7 +24,7 @@ function formatDateRange(start: string, end?: string): string {
     </h2>
 
     <div v-for="edu in education" :key="edu.institution + edu.startDate" class="mb-4 last:mb-0 print:mb-4">
-      <div class="flex justify-between items-start gap-3">
+      <div class="flex justify-between items-start gap-3 max-sm:flex-wrap print:flex-nowrap">
         <!-- University Logo -->
         <div class="flex-shrink-0">
           <img src="/img/ut-logo.png" alt="University of Tehran"
@@ -39,7 +39,7 @@ function formatDateRange(start: string, end?: string): string {
         </div>
 
         <!-- Date Range -->
-        <span class="text-sm text-gray-500 whitespace-nowrap font-medium flex-shrink-0">
+        <span class="text-sm text-gray-500 whitespace-nowrap font-medium flex-shrink-0 max-sm:basis-full max-sm:ps-[3.75rem] print:basis-auto print:ps-0">
           {{ formatDateRange(edu.startDate, edu.endDate) }}
         </span>
       </div>

@@ -1,7 +1,7 @@
 <template>
   <div
     class="ms-auto flex flex-row-reverse items-center gap-1 overflow-x-auto no-scrollbar whitespace-nowrap px-1 py-1 min-w-0"
-    role="toolbar" aria-label="Skill filters">
+    role="toolbar" :aria-label="t('skills.filters.toolbar')">
     <UButton :icon="filterButtonIcon" size="xs" :variant="filterButtonVariant" :color="filterButtonColor"
       class="filter-toggle rounded-full shrink-0 mx-1"
       :class="{ 'is-open': filtersOpen, 'has-selection': hasSelection }" :aria-label="filterButtonLabel"
@@ -16,7 +16,7 @@
               :content="{ side: 'bottom', sideOffset: 8, collisionPadding: 12 }">
               <UButton :icon="meta(type).icon" size="xs" :variant="isSelected(type) ? 'solid' : 'soft'" color="primary"
                 class="rounded-full shrink-0" :aria-pressed="isSelected(type)"
-                :aria-label="`Filter by ${meta(type).label}`" :title="meta(type).label" @click="toggle(type)" />
+                :aria-label="t('skills.filters.by', { type: meta(type).label })" :title="meta(type).label" @click="toggle(type)" />
             </UTooltip>
           </div>
         </TransitionGroup>
@@ -30,18 +30,19 @@ import type { SkillType } from '@/types/portfolio.types'
 import { SKILL_TYPES } from '@/types/portfolio.types'
 
 // Map each SkillType to an icon and label for tooltips
-const TYPE_META: Record<SkillType, { icon: string; label: string }> = {
-  Language: { icon: 'i-mdi-code-tags', label: 'Language' },
-  Framework: { icon: 'i-mdi-layers', label: 'Framework' },
-  Library: { icon: 'i-mdi-book-outline', label: 'Library' },
-  Tool: { icon: 'i-mdi-wrench', label: 'Tool' },
-  Service: { icon: 'i-mdi-cloud-outline', label: 'Service' },
-  DevOps: { icon: 'i-mdi-cogs', label: 'DevOps' },
-  Testing: { icon: 'i-mdi-flask-outline', label: 'Testing' },
-  Data: { icon: 'i-mdi-database-outline', label: 'Data' },
+const { t } = useI18n()
+const TYPE_META = {
+  Language: { icon: 'i-mdi-code-tags' },
+  Framework: { icon: 'i-mdi-layers' },
+  Library: { icon: 'i-mdi-book-outline' },
+  Tool: { icon: 'i-mdi-wrench' },
+  Service: { icon: 'i-mdi-cloud-outline' },
+  DevOps: { icon: 'i-mdi-cogs' },
+  Testing: { icon: 'i-mdi-flask-outline' },
+  Data: { icon: 'i-mdi-database-outline' },
 }
 
-const meta = (type: SkillType) => TYPE_META[type]
+const meta = (type: SkillType) => ({ ...TYPE_META[type], label: t(`skills.filters.${type}`) })
 
 const props = defineProps<{
   modelValue: SkillType[]
@@ -92,10 +93,10 @@ const filterButtonIcon = computed(() =>
 )
 const filterButtonLabel = computed(() =>
   hasSelection.value
-    ? 'Clear skill filters'
+    ? t('skills.filters.clear')
     : filtersOpen.value
-      ? 'Hide skill filters'
-      : 'Show skill filters',
+      ? t('skills.filters.hide')
+      : t('skills.filters.show'),
 )
 const filterButtonVariant = computed(() =>
   hasSelection.value ? 'solid' : filtersOpen.value ? 'soft' : 'ghost',

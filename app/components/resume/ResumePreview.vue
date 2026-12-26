@@ -53,6 +53,21 @@ const { resume } = useResumeData()
   padding-top: 3.5rem !important;
 }
 
+@media screen and (max-width: 575px) {
+  .resume-wrapper {
+    padding-inline: 0;
+  }
+
+  .resume-container {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .resume-content {
+    padding: 3.5rem 1rem 2rem !important;
+  }
+}
+
 @media print {
   .resume-wrapper {
     background: white !important;

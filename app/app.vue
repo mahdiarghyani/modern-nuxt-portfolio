@@ -8,23 +8,10 @@
 </template>
 
 <script setup lang="ts">
-import { usePortfolio } from '@/composables/usePortfolio'
-
 const { locale, locales } = useI18n()
-const portfolio = usePortfolio()
-
 const activeLocale = computed(() => locales.value.find((item) => item.code === locale.value) ?? locales.value[0])
 const langAttr = computed(() => (activeLocale.value as any)?.language ?? locale.value)
 const dirAttr = computed(() => activeLocale.value?.dir ?? 'ltr')
-const heroAvatar = computed(() => portfolio.value.profile.avatar ?? null)
-const heroAssetType = computed(() => {
-  if (!heroAvatar.value) return null
-  if (heroAvatar.value.endsWith('.webp')) return 'image/webp'
-  if (heroAvatar.value.endsWith('.png')) return 'image/png'
-  if (heroAvatar.value.endsWith('.jpg') || heroAvatar.value.endsWith('.jpeg')) return 'image/jpeg'
-  return 'image/*'
-})
-
 const roobertRegular = '/fonts/Roobert-Regular.woff2'
 const roobertMedium = '/fonts/Roobert-Medium.woff2'
 const roobertSemiBold = '/fonts/Roobert-SemiBold.woff2'
@@ -42,28 +29,12 @@ const fontPreloads = computed(() => {
   return links
 })
 
-const headLinks = computed(() => {
-  const links = [...fontPreloads.value]
-
-  if (heroAvatar.value) {
-    links.push({
-      rel: 'preload',
-      as: 'image',
-      href: heroAvatar.value,
-      type: heroAssetType.value ?? 'image/*',
-      crossorigin: 'anonymous'
-    })
-  }
-
-  return links
-})
-
 useHead(() => ({
   htmlAttrs: {
     lang: langAttr.value,
     dir: dirAttr.value
   },
-  link: headLinks.value as any
+  link: fontPreloads.value
 }))
 
 if (import.meta.client) {

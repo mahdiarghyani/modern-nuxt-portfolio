@@ -1,50 +1,30 @@
-/**
- * PDF Download Composable
- * Handles PDF generation with preview in new tab
- */
-
 export function useResumePdf() {
-  const isGenerating = ref(false)
   const { getPdfFilename } = useResumeData()
-  const { locale } = useI18n()
+  const { locale, t } = useI18n()
+  const toast = useToast()
+  const isGenerating = ref(false)
 
-  // Open PDF in new tab for preview (user can download from there)
-  async function openPdf() {
-    if (isGenerating.value) return
-
-    isGenerating.value = true
-
-    try {
-      const filename = getPdfFilename()
-      // Opens PDF in browser's built-in viewer, pass locale for correct content
-      window.open(`/api/resume/pdf?filename=${encodeURIComponent(filename)}&locale=${locale.value}`, '_blank')
-
-      await new Promise((resolve) => setTimeout(resolve, 1500))
-    } finally {
-      isGenerating.value = false
-    }
-  }
-
-  // Force download PDF directly
+  // Load only the requested language, on demand. Refresh with pnpm resume:export.
   async function downloadPdf() {
     if (isGenerating.value) return
-
     isGenerating.value = true
-
     try {
       const filename = getPdfFilename()
-      // download=true forces attachment header, pass locale for correct content
-      window.open(`/api/resume/pdf?filename=${encodeURIComponent(filename)}&locale=${locale.value}&download=true`, '_blank')
-
-      await new Promise((resolve) => setTimeout(resolve, 1500))
+      const module = locale.value === 'fa'
+        ? await import('~/assets/resume-files/mahdi-arghyani-fa.pdf?inline')
+        : await import('~/assets/resume-files/mahdi-arghyani-en.pdf?inline')
+      const link = document.createElement('a')
+      link.href = module.default
+      link.download = filename
+      document.body.appendChild(link)
+      link.click()
+      link.remove()
+    } catch {
+      toast.add({ title: t('resume.downloadFailed'), color: 'error' })
     } finally {
       isGenerating.value = false
     }
   }
 
-  return {
-    isGenerating,
-    openPdf,
-    downloadPdf,
-  }
+  return { isGenerating, downloadPdf }
 }
