@@ -8,7 +8,7 @@ export const resumeData: Resume = {
     label: 'توسعه‌دهندهٔ فرانت‌اند | Vue.js · Nuxt.js · React · Next.js · TypeScript',
     image: '/img/profile.jpg',
     email: portfolio.profile.socials.email!,
-    phone: '0915 430 9058',
+    phone: '09354494053',
     url: 'https://mahdiarghyani.vercel.app',
     location: {
       city: 'تهران',

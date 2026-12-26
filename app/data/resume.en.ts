@@ -8,7 +8,7 @@ export const resumeData: Resume = {
     label: 'Frontend Developer | Vue.js · Nuxt.js · React · Next.js · TypeScript',
     image: '/img/profile.jpg',
     email: portfolio.profile.socials.email!,
-    phone: '+98 915 430 9058',
+    phone: '09354494053',
     url: 'https://mahdiarghyani.vercel.app',
     location: {
       city: 'Tehran',
