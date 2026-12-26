@@ -10,10 +10,9 @@ export default defineEventHandler(async (event) => {
     const locale = (query.locale as string) || 'en'
     const isRTL = locale === 'fa'
 
-    const host = requestUrl.host.includes('192.168') || requestUrl.host.includes('localhost')
-      ? 'localhost:5000'
-      : requestUrl.host
-    const baseUrl = `http://${host}`
+    const baseUrl = import.meta.dev
+      ? `http://127.0.0.1:${requestUrl.port || '3000'}`
+      : useRuntimeConfig(event).public.siteUrl
 
     // For Persian, use /fa/resume path; for English, use /resume
     const resumePath = locale === 'fa' ? '/fa/resume' : '/resume'
@@ -50,7 +49,7 @@ export default defineEventHandler(async (event) => {
     await page.emulateMediaType('print')
 
     const response = await page.goto(resumeUrl, {
-      waitUntil: 'networkidle0',
+      waitUntil: 'domcontentloaded',
       timeout: 30000,
     })
 
@@ -58,13 +57,11 @@ export default defineEventHandler(async (event) => {
       throw new Error(`Failed to load: ${response?.status()}`)
     }
 
-    // Wait for fonts to be ready - excessive wait to ensure Persian fonts render correctly
-    await page.evaluateHandle('document.fonts.ready')
-
-    // Wait for Vue hydration
-    await page.waitForSelector('strong', { timeout: 5000 }).catch(() => {
-      console.log('[PDF API] No strong tags found, continuing anyway')
-    })
+    await page.waitForFunction(() => {
+      const content = document.querySelector('.resume-content')
+      return content && getComputedStyle(content).display === 'flex'
+    }, { timeout: 15000 })
+    await page.evaluate(async () => { await document.fonts.ready })
 
     // Inject critical CSS fixes for PDF generation
     // STRATEGY: Use @page margin: 0 to prevent RTL clipping.
@@ -146,6 +143,10 @@ export default defineEventHandler(async (event) => {
           padding-bottom: 0 !important;
         }
         
+        .resume-content :is(h1, h2, h3) {
+          background-image: none !important;
+        }
+
         /* Section titles */
         section h2 {
           margin-bottom: 0.5rem !important;

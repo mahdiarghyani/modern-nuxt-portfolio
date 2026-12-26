@@ -84,22 +84,18 @@ export const aiStackItems: AiItem[] = [
     tags: ['concept', 'quality']
   },
   {
-    id: 'concepts-agent-coordination',
-    name: 'Agent-Based Coordination',
+    id: 'concepts-testing',
+    name: 'Test Planning & Debugging',
     category: 'method',
     group: 'concepts',
-    icon: 'i-twemoji-people-holding-hands',
-    shortWhy: 'Coordinate multiple agents to accomplish complex goals',
-    tags: ['agents', 'coordination']
+    icon: 'i-mdi-bug-outline',
   },
   {
-    id: 'concepts-token-budget',
-    name: 'Token Budget Management',
+    id: 'concepts-codebase',
+    name: 'Codebase Analysis',
     category: 'method',
     group: 'concepts',
-    icon: 'i-twemoji-abacus',
-    shortWhy: 'Strategically manage context and token usage for LLMs',
-    tags: ['tokens', 'context']
+    icon: 'i-mdi-file-tree',
   },
 
   // IDE / Development Environments
@@ -141,7 +137,7 @@ export const aiStackItems: AiItem[] = [
   },
   {
     id: 'ide-codex',
-    name: 'Codex',
+    name: 'OpenAI Codex',
     category: 'assistant',
     group: 'ide_dev',
     icon: 'i-mdi-code-braces',
@@ -170,11 +166,11 @@ export const aiStackItems: AiItem[] = [
   // Protocols & Standards (MCP)
   {
     id: 'protocols-mcp',
-    name: 'MCP (Machine Collaboration Protocol)',
+    name: 'MCP (Model Context Protocol)',
     category: 'mcp',
     group: 'protocols',
     icon: 'i-twemoji-globe-with-meridians',
-    shortWhy: 'Collaboration and coordination protocol for multi-agent AI projects',
+    shortWhy: 'Connect development tools to AI assistants',
     tags: ['mcp', 'protocol']
   },
   {
@@ -234,21 +230,17 @@ export const aiStackItems: AiItem[] = [
     tags: ['agents', 'orchestration']
   },
   {
-    id: 'approaches-cot',
-    name: 'Chain-of-Thought Reasoning',
+    id: 'approaches-review',
+    name: 'AI-Assisted Code Review',
     category: 'method',
     group: 'approaches',
-    icon: 'i-twemoji-thought-balloon',
-    shortWhy: 'Step-by-step reasoning and analysis with language models',
-    tags: ['reasoning']
+    icon: 'i-mdi-code-tags-check',
   },
   {
-    id: 'approaches-prompt-engineering',
-    name: 'Prompt Engineering Tools/Techniques',
+    id: 'approaches-documentation',
+    name: 'Technical Documentation',
     category: 'method',
     group: 'approaches',
-    icon: 'i-twemoji-hammer-and-wrench',
-    shortWhy: 'Craft and evaluate prompts to achieve precise, targeted model outputs',
-    tags: ['prompting']
+    icon: 'i-mdi-file-document-outline',
   }
 ]

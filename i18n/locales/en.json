@@ -2,7 +2,7 @@
   "sections": {
     "about": "About Me",
     "work": "Work Experience",
-    "workAccordion": "2+ years building modern web applications.",
+    "workAccordion": "Frontend development since 2023",
     "education": "Education",
     "projects": "Projects",
     "blog": "Blog",
@@ -17,10 +17,10 @@
     "githubActivity": "GitHub Activity"
   },
   "softSkillsAccordion": {
-    "label": "Mindset and interpersonal strengths that drive team success."
+    "label": "How I work with product, engineering and operations teams"
   },
   "aiStackAccordion": {
-    "label": "IDEs, protocols, concepts, and approaches that power my AI workflow"
+    "label": "How I use AI to explore code, review changes and test features"
   },
   "projectLabels": {
     "openSource": "Open Source"
@@ -30,7 +30,7 @@
     "proficient": "Proficient",
     "usedBefore": "Used before",
     "aiStack": "AI Stack",
-    "aiStackSubtitle": "IDEs, protocols, concepts, and approaches that power my AI workflow",
+    "aiStackSubtitle": "How I use AI to explore code, review changes and test features",
     "aiStackGroups": {
       "ideDev": "IDE & dev",
       "protocols": "Protocols",
@@ -48,68 +48,71 @@
       "method-bmad": "Outcome-driven orchestration with one-tool-per-step discipline",
       "method-openspec": "Develop AI systems guided by specification before execution",
       "concepts-hitl": "Integrate human oversight to improve outputs and control model decisions",
-      "concepts-agent-coordination": "Coordinate multiple agents to accomplish complex goals",
-      "concepts-token-budget": "Strategically manage context and token usage for LLMs",
       "ide-vscode": "Popular, professional IDE for coding and AI projects",
       "ide-kiro": "Intelligent editor and environment for AI software development",
       "ide-cursor": "AI-native IDE with rules and repo-aware edits",
       "ide-github-copilot": "AI pair programmer that suggests code completions",
-      "ide-codex": "OpenAI's code generation model",
+      "ide-codex": "Explore repositories, implement changes and review diffs with Codex.",
       "ide-roocode": "Auto-planning agents for repo-wide diffs",
       "ide-qoder": "Team collaboration and fast AI-powered coding environment",
-      "protocols-mcp": "Model Context Protocol for multi-agent AI coordination",
+      "protocols-mcp": "Connect development tools to AI assistants.",
       "mcp-context7": "Retrieve up-to-date docs and examples for libraries",
       "mcp-playwright": "Browser automation and testing via MCP-compatible server",
       "mcp-chrome-devtools": "Control Chrome DevTools for inspection and performance via MCP",
       "mcp-browsertools": "General browser tools MCP for automation and scraping",
       "approaches-context-management": "Control and retain context and memory for long-running agent interactions",
       "approaches-agent-orchestration": "Coordinate groups of agents to solve multi-step or complex tasks",
-      "approaches-cot": "Step-by-step reasoning and analysis with language models",
-      "approaches-prompt-engineering": "Craft and evaluate prompts to achieve precise, targeted model outputs"
+      "concepts-codebase": "Trace how a change affects related screens and API calls.",
+      "approaches-review": "Review changes for missed states and check suggestions against the source.",
+      "approaches-documentation": "Draft release notes and handoff guides from verified changes.",
+      "concepts-testing": "Turn bug reports into reproducible steps and regression checks."
     }
   },
   "softSkills": {
     "problemSolving": {
       "label": "Problem solving",
-      "desc": "Approaches complex issues with pragmatic, thoughtful solutions."
+      "desc": "Trace a bug from the screen to the API response."
     },
     "attentionToDetail": {
       "label": "Attention to detail",
-      "desc": "Catches small issues early; delivers polished work."
+      "desc": "Check empty states, errors and layouts in both text directions."
     },
     "teamwork": {
       "label": "Teamwork",
-      "desc": "Collaborative, reliable, and generous with knowledge sharing."
+      "desc": "Agree on API responses and error states with backend developers."
     },
     "teamLeadership": {
-      "label": "Team leadership",
-      "desc": "Aligns goals, unblocks teammates, fosters momentum."
+      "label": "Product thinking",
+      "desc": "Map the steps an operator takes before designing a form."
     },
     "communication": {
       "label": "Communication",
-      "desc": "Clear, concise updates and respectful listening."
+      "desc": "Share what changed, how to test it and what remains open."
     },
     "teamPerformance": {
-      "label": "Team performance",
-      "desc": "Improves processes and outcomes with actionable feedback."
+      "label": "Peer review",
+      "desc": "Review changes against real user scenarios."
     },
     "customerFocus": {
       "label": "Customer focus",
-      "desc": "Owns outcomes; follows through to satisfaction."
+      "desc": "Keep user input intact when a request fails."
     },
     "projectManagement": {
-      "label": "Project management",
-      "desc": "Plans, prioritizes, and ships on schedule."
+      "label": "Prioritization",
+      "desc": "Address blockers in core workflows first."
     },
     "adaptability": {
       "label": "Adaptability",
-      "desc": "Learns fast and adjusts smoothly to change."
+      "desc": "Follow team conventions across Vue and React projects."
     }
   },
   "hero": {
     "currently": "Currently at",
     "viewResume": "View Resume",
-    "downloadPdf": "Download PDF"
+    "downloadPdf": "Download PDF",
+    "email": "Copy email",
+    "copied": "Copied",
+    "copyPrompt": "Copy email"
   },
   "buttons": {
     "blog": "Blog Posts",
@@ -181,15 +184,17 @@
     "certifications": "Certifications",
     "present": "Present",
     "downloadPdf": "Download PDF",
-    "backToHome": "Back to Home"
+    "backToHome": "Back to Home",
+    "title": "Résumé"
   },
   "common": {
     "present": "Present",
     "backToHome": "Back to Home",
-    "goBack": "Go Back"
+    "goBack": "Go Back",
+    "rights": "All rights reserved."
   },
   "meta": {
-    "portfolioTitleSuffix": "Mahdi Arghyani - Frontend Developer"
+    "portfolioTitleSuffix": "Frontend Developer"
   },
   "toasts": {
     "emailCopied": {

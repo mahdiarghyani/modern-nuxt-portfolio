@@ -1,6 +1,7 @@
 import type { Tag } from '@/types/portfolio.types'
 
 export const expert: Tag[] = [
+  { label: 'Nuxt.js', icon: 'i-logos-nuxt-icon', to: 'https://nuxt.com', type: 'Framework' },
   { label: 'Vue.js', icon: 'i-logos-vue', to: 'https://vuejs.org', type: 'Framework' },
   {
     label: 'TypeScript',
@@ -47,7 +48,15 @@ export const expert: Tag[] = [
 ]
 
 export const proficient: Tag[] = [
-  { label: 'Nuxt.js', icon: 'i-logos-nuxt-icon', to: 'https://nuxt.com', type: 'Framework' },
+  { label: 'React', icon: 'i-logos-react', to: 'https://react.dev', type: 'Library' },
+  { label: 'Next.js', icon: 'i-logos-nextjs-icon', to: 'https://nextjs.org', type: 'Framework' },
+  { label: 'Vuex', icon: 'i-logos-vue', to: 'https://vuex.vuejs.org', type: 'Library' },
+  { label: 'Chart.js', icon: 'i-logos-chartjs', to: 'https://www.chartjs.org', type: 'Data' },
+  { label: 'VeeValidate', icon: 'i-mdi-form-select', to: 'https://vee-validate.logaretm.com', type: 'Library' },
+  { label: 'REST APIs', icon: 'i-mdi-api', to: 'https://developer.mozilla.org/en-US/docs/Glossary/REST', type: 'Service' },
+  { label: 'Technical SEO', icon: 'i-mdi-search-web', to: 'https://developers.google.com/search', type: 'Tool' },
+  { label: 'SSR', icon: 'i-mdi-server', to: 'https://vuejs.org/guide/scaling-up/ssr', type: 'Framework' },
+  { label: 'Playwright', icon: 'i-logos-playwright', to: 'https://playwright.dev', type: 'Testing' },
   { label: 'ESLint', icon: 'i-logos-eslint', to: 'https://eslint.org', type: 'Tool' },
   { label: 'Axios', icon: 'simple-icons:axios', to: 'https://axios-http.com', type: 'Library' },
   { label: 'vue-i18n', icon: 'i-twemoji-globe-with-meridians', to: 'https://vue-i18n.intlify.dev', type: 'Library' },
@@ -68,6 +77,11 @@ export const proficient: Tag[] = [
 ]
 
 export const usedBefore: Tag[] = [
+  { label: 'React Hook Form', icon: 'i-simple-icons-reacthookform', to: 'https://react-hook-form.com', type: 'Library' },
+  { label: 'Zod', icon: 'i-simple-icons-zod', to: 'https://zod.dev', type: 'Library' },
+  { label: 'Web Push', icon: 'i-mdi-bell-outline', to: 'https://developer.mozilla.org/en-US/docs/Web/API/Push_API', type: 'Service' },
+  { label: 'Service Workers', icon: 'i-mdi-web', to: 'https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API', type: 'Service' },
+  { label: 'GitHub Actions', icon: 'i-simple-icons-githubactions', to: 'https://github.com/features/actions', type: 'DevOps' },
   { label: 'GraphQL', icon: 'i-logos-graphql', to: 'https://graphql.org', type: 'Data' },
   { label: 'LESS', icon: 'i-logos-less', to: 'https://lesscss.org', type: 'Language' },
   { label: 'Python', icon: 'i-logos-python', to: 'https://www.python.org', type: 'Language' },
@@ -86,28 +100,4 @@ export const usedBefore: Tag[] = [
     type: 'Service',
   },
   { label: 'GitLab', icon: 'logos:gitlab-icon', to: 'https://gitlab.com', type: 'DevOps' },
-]
-
-export const aiStack: Tag[] = [
-  { label: 'BMAD Method', icon: 'i-twemoji-robot' },
-  { label: 'Spec-Driven Development', icon: 'i-twemoji-memo' },
-  { label: 'Human-In-The-Loop', icon: 'i-twemoji-handshake' },
-  { label: 'Agent-Based Coordination', icon: 'i-twemoji-busts-in-silhouette' },
-  { label: 'Token Budget Management', icon: 'i-twemoji-money-bag' },
-  { label: 'VSCode', icon: 'i-logos-visual-studio-code' },
-  { label: 'Kiro', icon: 'i-twemoji-brain' },
-  { label: 'Cursor', icon: 'i-twemoji-lightning-bolt' },
-  { label: 'GitHub Copilot', icon: 'i-mdi-github' },
-  { label: 'Codex', icon: 'i-mdi-code-braces' },
-  { label: 'RooCode', icon: 'i-twemoji-kangaroo' },
-  { label: 'Qoder', icon: 'i-twemoji-rocket' },
-  { label: 'MCP (Model Context Protocol)', icon: 'i-twemoji-link' },
-  { label: 'Context7 MCP', icon: 'i-twemoji-file-folder' },
-  { label: 'Playwright MCP', icon: 'i-twemoji-performing-arts' },
-  { label: 'Chrome DevTools MCP', icon: 'i-twemoji-magnifying-glass-tilted-left' },
-  { label: 'BrowserTools MCP', icon: 'i-twemoji-globe-with-meridians' },
-  { label: 'Context Management', icon: 'i-twemoji-card-file-box' },
-  { label: 'Agent Orchestration', icon: 'i-twemoji-control-knobs' },
-  { label: 'Chain-of-Thought Reasoning', icon: 'i-twemoji-thought-balloon' },
-  { label: 'Prompt Engineering Tools/Techniques', icon: 'i-twemoji-wrench' },
 ]

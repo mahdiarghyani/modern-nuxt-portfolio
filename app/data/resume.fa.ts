@@ -1,18 +1,13 @@
-/**
- * رزومه - مهدی ارغیانی
- * نسخه فارسی
- * بهینه‌شده برای بازار کار ایران
- * نسخه: 1.0 - رزومه ۲ صفحه‌ای
- */
-
+import portfolio from './portfolio.fa'
+import { resumeProjects } from './resumeProjects'
 import type { Resume } from '~/types/resume'
 
 export const resumeData: Resume = {
   basics: {
     name: 'مهدی ارغیانی',
-    label: 'توسعه‌دهنده فرانت‌اند (Vue.js / Nuxt.js)',
+    label: 'توسعه‌دهندهٔ فرانت‌اند | Vue.js · Nuxt.js · React · Next.js · TypeScript',
     image: '/img/profile.jpg',
-    email: 'mahdiarghyani12@gmail.com',
+    email: portfolio.profile.socials.email!,
     phone: '0915 430 9058',
     url: 'https://mahdiarghyani.vercel.app',
     location: {
@@ -22,7 +17,7 @@ export const resumeData: Resume = {
     profiles: [
       {
         network: 'LinkedIn',
-        url: 'https://linkedin.com/in/mahdi-arghyani',
+        url: portfolio.profile.socials.linkedin!,
         icon: 'i-mdi-linkedin',
       },
       {
@@ -37,22 +32,30 @@ export const resumeData: Resume = {
       },
     ],
     summary:
-      'توسعه‌دهنده فرانت‌اند با بیش از **۲ سال** تجربه در طراحی و پیاده‌سازی اپلیکیشن‌های وب با عملکرد بالا (High-Performance) برای مشتریان واقعی. پیشگام در توسعه نرم‌افزار با رویکرد هوش مصنوعی (AI-Augmented Development) و استفاده از ابزارهای مدرن جهت افزایش سرعت توسعه تا **۲ برابر** و ارتقای کیفیت کد. متخصص در بهینه‌سازی پرفورمنس، معماری مقیاس‌پذیر (SSR, SSG) و تجربه کاربری. دارای سابقه موفق در تحویل **۳ پروژه تجاری** (Production-Grade) با تمرکز بر کدنویسی تمیز و قابلیت نگهداری بالا.',
+      'توسعه‌دهندهٔ فرانت‌اند با **بیش از ۳ سال تجربه** در ساخت برنامه‌های تحت وب. در **حلال‌فاند** روی سامانهٔ تأمین مالی جمعی و ابزارهای تیم‌های مالی و ارتباط با مشتری برای مدیریت پرداخت‌ها و پیگیری درخواست‌های سرمایه‌گذاران کار می‌کنم.',
   },
 
   work: [
     {
+      company: 'حلال‌فاند',
+      position: 'توسعه‌دهندهٔ فرانت‌اند',
+      startDate: '۱۴۰۴-۱۰',
+      highlights: [
+        'با **Next.js** امکان مقایسهٔ طرح‌ها و پیش‌نمایش قرارداد را ساختم و نمودار جریان نقدی را به تقویم دریافتی‌ها متصل کردم.',
+        'داده‌های ساختاریافته را به صفحهٔ طرح‌ها اضافه کردم و مدیریت اشتراک اعلان‌های مرورگر را پیاده‌سازی کردم.',
+        'در پنل مالی با **Vue** فرایند درخواست ضمانت‌نامه، بایگانی PDF و ثبت تسویه برای چند ذی‌نفع را توسعه دادم.',
+        'در **CRM** امکان بازیابی پیش‌نویس و مرور سابقهٔ مشتری را اضافه کردم تا کارشناس بتواند پیگیری نیمه‌تمام را ادامه دهد.',
+        'در پنل مدیریت، امکان بررسی عملکرد تیم، مشاهدهٔ مشتریان هر مرحله از قیف و دریافت خروجی اکسل را فراهم کردم.',
+      ],
+    },
+    {
       company: 'فریلنسر',
-      position: 'توسعه‌دهنده فرانت‌اند (ریموت)',
+      position: 'توسعه‌دهنده فرانت‌اند (دورکاری)',
       location: 'تهران، ایران',
       startDate: '۱۴۰۲-۰۶',
       highlights: [
-        'پیاده‌سازی و استقرار **۳ پلتفرم تحت وب** تجاری با Vue.js و Nuxt.js (Ideh، Insho، BaMashin) از MVP تا انتشار برای مشتریان واقعی',
-        'کاهش **حداقل ۵۰ درصدی** زمان توسعه در تمامی پروژه‌ها با بهره‌گیری مؤثر از ابزارهای هوش مصنوعی و مهندسی پرامپت، منجر به تحویل سریع‌تر و تکمیل **۱۰۰٪** پروژه‌ها در زمان مقرر',
-        '**پروژه Ideh** (پلتفرم اعتبارسنجی ایده): طراحی معماری مقیاس‌پذیر و ایجاد کتابخانه کامپوننت‌های با قابلیت استفاده مجدد (Reusable Component Library) که منجر به کاهش **۳۰ درصدی** زمان توسعه گردید',
-        '**پروژه Insho** (مارکت‌پلیس تبلیغاتی): توسعه سیستم مدیریت فرم‌های داینامیک پیشرفته (معماری Schema-based) و بهینه‌سازی ساختار فرانت‌اند-بک‌اند با کاهش حدود **۴۰ درصدی** زمان یکپارچه‌سازی (Integration)',
-        '**پروژه BaMashin** (پلتفرم اجاره خودرو): طراحی و پیاده‌سازی رابط کاربری واکنش‌گرا (Responsive) و بهینه‌سازی شده برای موبایل و دسکتاپ به همراه پیاده‌سازی درگاه پرداخت',
-        'مدیریت تعاملات فنی با کارفرما، تبدیل نیازمندی‌های کسب‌وکار به مستندات فنی دقیق (Technical Specs) و ارائه گزارش‌های پیشرفت شفاف',
+        'برای **ایده** کامپوننت‌های قابل استفادهٔ مجدد و برای **اینشو** فرم‌های ثبت کمپین با فیلدهای شرطی ساختم.',
+        'در **باماشین** فرایند رزرو را برای موبایل و دسکتاپ پیاده‌سازی و به درگاه پرداخت متصل کردم.',
       ],
     },
   ],
@@ -74,125 +77,24 @@ export const resumeData: Resume = {
   ],
 
   skills: [
-    {
-      name: 'تکنولوژی‌های اصلی',
-      keywords: [
-        'Vue.js',
-        'Nuxt.js',
-        'TypeScript',
-        'JavaScript (ES6+)',
-        'HTML5',
-        'CSS3',
-        'Pinia',
-        'Tailwind CSS',
-      ],
-    },
-    {
-      name: 'ابزارهای هوش مصنوعی',
-      keywords: [
-        'Cursor AI',
-        'GitHub Copilot',
-        'ChatGPT/Claude',
-        'Prompt Engineering',
-        'AI Code Review',
-      ],
-    },
-    {
-      name: 'معماری و پرفورمنس',
-      keywords: [
-        'SSR',
-        'SSG',
-        'PWA',
-        'Lazy Loading',
-        'Web Performance Optimization',
-      ],
-    },
-    {
-      name: 'ابزارها و ورک‌فلو',
-      keywords: [
-        'Git',
-        'GitHub Actions (CI/CD)',
-        'Vite',
-        'REST APIs',
-        'ESLint',
-      ],
-    },
+    { name: 'فرانت‌اند', keywords: ['Vue 3', 'Nuxt', 'React', 'Next.js', 'TypeScript', 'JavaScript', 'HTML', 'CSS'] },
+    { name: 'رابط کاربری و مدیریت وضعیت', keywords: ['Vuetify', 'Nuxt UI', 'Tailwind CSS', 'Vuex', 'Pinia', 'Chart.js'] },
+    { name: 'توسعهٔ وب', keywords: ['REST APIs', 'SSR', 'i18n', 'RTL', 'Web Push', 'سئوی فنی'] },
+    { name: 'ابزارها و آزمون', keywords: ['Git', 'Vite', 'Playwright', 'Chrome DevTools', 'Codex', 'MCP'] },
   ],
 
   languages: [
     {
       language: 'فارسی',
-      fluency: 'Native',
+      fluency: 'زبان مادری',
     },
     {
       language: 'انگلیسی',
-      fluency: 'Upper-Intermediate',
+      fluency: 'بالاتر از متوسط',
     },
   ],
 
   certificates: [],
 
-  projects: [
-    {
-      name: 'Ideh',
-      description:
-        'پلتفرم ارزیابی ایده و بینش‌های بازار با معماری مقیاس‌پذیر و کتابخانه کامپوننت قابل استفاده مجدد',
-      highlights: [
-        'کتابخانه کامپوننت زمان توسعه را ۳۰٪ کاهش داد',
-        'معماری مقیاس‌پذیر Vue.js',
-        'سیستم تولید فرم پویا',
-      ],
-      keywords: ['Vue.js', 'Nuxt.js', 'کتابخانه کامپوننت'],
-      startDate: '۱۴۰۲-۰۶',
-      url: 'https://ideh.app',
-      roles: ['توسعه‌دهنده فرانت‌اند'],
-      type: 'application',
-    },
-    {
-      name: 'Insho',
-      description:
-        'مارکت‌پلیس رسانه و تبلیغات که آژانس‌ها و کریتورها را برای همکاری در کمپین متصل می‌کند',
-      highlights: [
-        'مدیریت فرم پویای پیشرفته با معماری مبتنی بر schema که فرم‌های چندکاره پیچیده با اعتبارسنجی، منطق شرطی و به‌روزرسانی‌های لحظه‌ای را امکان‌پذیر می‌کند',
-        'ایجاد ساختار مدرن بین بک‌اند و فرانت‌اند برای جریان یکپارچه داده فرم، کاهش زمان یکپارچه‌سازی به میزان ۴۰٪',
-        'رابط کاربری ریسپانسیو بهینه‌شده برای تطبیق کریتور-برند با سیستم جامع لیست و مدیریت پیشنهاد',
-      ],
-      keywords: ['Vue.js', 'Nuxt.js', 'فرم‌های پویا', 'معماری Schema-based', 'مارکت‌پلیس'],
-      startDate: '۱۴۰۲-۰۶',
-      url: 'https://insho.app',
-      roles: ['توسعه‌دهنده فرانت‌اند'],
-      type: 'application',
-    },
-    {
-      name: 'BaMashin',
-      description:
-        'پلتفرم اجاره وسایل نقلیه (خودرو، قایق، هلیکوپتر) با سیستم رزرو جامع و رابط کاربری قابل دسترس',
-      highlights: [
-        'سیستم اجاره چند دسته‌ای',
-        'رابط منطبق با WCAG 2.1',
-        'یکپارچه‌سازی پرداخت',
-      ],
-      keywords: ['Vue.js', 'TypeScript', 'طراحی ریسپانسیو', 'دسترس‌پذیری'],
-      startDate: '۱۴۰۲-۰۶',
-      url: 'https://bamashin.net',
-      roles: ['توسعه‌دهنده فرانت‌اند'],
-      type: 'application',
-    },
-    {
-      name: 'وب‌سایت پرتفولیوی مدرن',
-      description:
-        'پرتفولیوی شخصی ساخته‌شده با Nuxt 4 و Nuxt UI v4، نمایش پروژه‌ها، مهارت‌ها و وبلاگ دوزبانه با خروجی رزومه بهینه‌شده برای ATS',
-      highlights: [
-        'ساخته‌شده با Nuxt 4 + Nuxt UI 4 + Tailwind CSS 4',
-        'پشتیبانی دوزبانه (EN/FA) با RTL',
-        'تولید PDF سمت سرور با Puppeteer',
-        'راه‌اندازی بهینه برای عملکرد و سئو',
-      ],
-      keywords: ['Nuxt.js', 'Vue.js', 'TypeScript', 'Tailwind CSS', 'i18n', 'تولید PDF'],
-      startDate: '۱۴۰۳-۰۹',
-      url: 'https://mahdiarghyani.vercel.app',
-      roles: ['توسعه‌دهنده فرانت‌اند'],
-      type: 'application',
-    },
-  ],
+  projects: resumeProjects(portfolio),
 }

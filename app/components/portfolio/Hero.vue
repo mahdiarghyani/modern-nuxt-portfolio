@@ -24,7 +24,7 @@
                   transition-all duration-300 hover:scale-105
                   animate-pulse hover:animate-none">
                 <UIcon name="i-heroicons-document-text" class="text-lg" />
-                <span>View Resume</span>
+                <span>{{ t('hero.viewResume') }}</span>
                 <UIcon name="i-heroicons-sparkles" class="text-sm opacity-80" />
               </NuxtLink>
             </div>
@@ -34,14 +34,14 @@
                 text-white rounded-full
                 transition-all duration-300 hover:scale-105">
               <UIcon name="i-heroicons-document-text" class="text-base" />
-              <span>View My Resume</span>
+              <span>{{ t('hero.viewResume') }}</span>
               <UIcon name="i-heroicons-arrow-right" class="text-sm" />
             </NuxtLink>
           </div>
           <div class="flex flex-wrap items-center justify-center gap-3 sm:justify-start">
             <ClientTooltip :text="emailTooltip">
               <UButton icon="i-twemoji-e-mail" :square="true" color="gray" variant="ghost"
-                class="chip-button cursor-pointer" aria-label="Email" title="Email" @click="copyEmail" />
+                class="chip-button cursor-pointer" :aria-label="emailTooltip" :title="emailTooltip" @click="copyEmail" />
             </ClientTooltip>
             <ClientTooltip text="GitHub" v-if="portfolio.profile.socials?.github">
               <UButton :to="portfolio.profile.socials.github" target="_blank" icon="i-mdi-github" :square="true"
@@ -89,7 +89,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { usePortfolio } from '@/composables/usePortfolio'
 
 const { t } = useI18n()
@@ -100,15 +100,17 @@ const toast = useToast()
 /**
  * Email copy-to-clipboard for Hero quick action
  */
-const emailAddress = 'mahdi.arghyani@gmail.com'
-const emailTooltip = ref('Email')
+const copied = ref(false)
+const emailTooltip = computed(() => copied.value ? t('hero.copied') : t('hero.email'))
 
 async function copyEmail() {
+  const emailAddress = portfolio.value.profile.socials.email
+  if (!emailAddress) return
   try {
     await navigator.clipboard.writeText(emailAddress)
-    emailTooltip.value = 'Copied'
+    copied.value = true
     setTimeout(() => {
-      emailTooltip.value = 'Email'
+      copied.value = false
     }, 1500)
 
     // Nuxt UI toast: success
@@ -128,11 +130,11 @@ async function copyEmail() {
     })
 
     // Fallback prompt if clipboard API is unavailable
-    const ok = typeof window !== 'undefined' && window.confirm(`Copy email:\n\n${emailAddress}`)
+    const ok = typeof window !== 'undefined' && window.confirm(`${t('hero.copyPrompt')}:\n\n${emailAddress}`)
     if (ok) {
-      emailTooltip.value = 'Copied'
+      copied.value = true
       setTimeout(() => {
-        emailTooltip.value = 'Email'
+        copied.value = false
       }, 1500)
 
       // Show success toast after manual copy confirmation

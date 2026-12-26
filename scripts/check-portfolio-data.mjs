@@ -65,12 +65,17 @@ assert(
   `Projects count mismatch (en=${enProjects.length}, fa=${faProjects.length})`,
 )
 
-const faByName = new Map(faProjects.map((p) => [p?.name, p]))
+for (const projects of [enProjects, faProjects]) {
+  const ids = projects.map(p => p.id)
+  assert(ids.every(Boolean) && new Set(ids).size === ids.length, 'Missing or duplicate project ID')
+  assert(projects.every(p => p.name?.trim() && p.description?.trim()), 'Missing project copy')
+}
+const faById = new Map(faProjects.map(p => [p.id, p]))
 
 for (const p of enProjects) {
   const name = p?.name
   assert(typeof name === 'string' && name.trim().length > 0, 'Encountered a project with missing `name` in EN data')
-  const match = faByName.get(name)
+  const match = faById.get(p.id)
   assert(match, `Missing project in FA data: ${name}`)
 
   assert(

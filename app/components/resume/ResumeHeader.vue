@@ -25,7 +25,7 @@ defineProps<Props>()
         <!-- Location -->
         <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
           <UIcon name="i-heroicons-map-pin" class="text-red-500 flex-shrink-0 w-4 h-4" />
-          {{ basics.location.city }}, {{ basics.location.country }}
+          {{ basics.location.city }}{{ $i18n.locale === 'fa' ? '، ' : ', ' }}{{ basics.location.country }}
         </span>
 
         <!-- Phone -->
@@ -66,7 +66,7 @@ defineProps<Props>()
           :href="basics.profiles.find(p => p.network === 'Portfolio')!.url" target="_blank"
           class="inline-flex items-center gap-1.5 text-md font-bold text-blue-600 hover:text-blue-700 transition-colors print:text-md print:font-bold">
           <UIcon name="i-heroicons-globe-alt" class="text-blue-600 flex-shrink-0 w-4 h-4 print:w-4 print:h-4" />
-          Website
+          {{ $t('buttons.website') }}
         </a>
       </div>
     </div>

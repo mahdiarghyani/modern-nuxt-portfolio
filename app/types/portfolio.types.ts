@@ -70,6 +70,7 @@ export interface ValueItem extends IconItem {
 }
 
 export interface Project {
+  id: string
   name: string
   description: string
   thumbnail?: string

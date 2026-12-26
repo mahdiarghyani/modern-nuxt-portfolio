@@ -10,8 +10,8 @@ const { isGenerating, downloadPdf } = useResumePdf()
 
 <template>
   <UButton v-if="!isPrintMode" icon="i-heroicons-arrow-down-tray" size="lg" color="primary" :loading="isGenerating"
-    :disabled="isGenerating" class="fixed bottom-6 right-6 shadow-lg no-print z-50" @click="downloadPdf">
-    <span class="hidden sm:inline">Download PDF</span>
+    :aria-label="$t('resume.downloadPdf')" :disabled="isGenerating" class="fixed bottom-6 right-6 shadow-lg no-print z-50" @click="downloadPdf">
+    <span class="hidden sm:inline">{{ $t('resume.downloadPdf') }}</span>
   </UButton>
 </template>
 

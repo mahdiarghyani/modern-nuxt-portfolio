@@ -7,8 +7,10 @@ definePageMeta({
 const route = useRoute()
 const isPrintMode = computed(() => route.query.print === 'true')
 
+const { t } = useI18n()
+const { resume } = useResumeData()
 useHead({
-  title: 'Resume - Mahdi Arghyani',
+  title: () => `${t('resume.title')} — ${resume.value.basics.name}`,
   meta: [
     { name: 'robots', content: 'noindex' }
   ]
